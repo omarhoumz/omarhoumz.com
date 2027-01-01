@@ -58,7 +58,7 @@ jobs:
       - name: Audit preview
         id: lighthouse
         if: steps.target.outputs.number != ''
-        uses: treosh/lighthouse-ci-action@12.6.2
+        uses: treosh/lighthouse-ci-action@13.9.0
         env:
           # No checkout in this job; LHCI otherwise reads the hash via `git rev-parse HEAD`.
           LHCI_BUILD_CONTEXT__CURRENT_HASH: ${{ steps.target.outputs.sha }}
@@ -104,7 +104,7 @@ jobs:
 
       - name: Comment on PR
         if: steps.target.outputs.number != ''
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           number: ${{ steps.target.outputs.number }}
           # One sticky comment per host while both deploy previews.
